@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客详情 - 我的个人博客</title>
+    <link rel="stylesheet" href="/myblog/styles.css">
+    <style>
+        /* 博客详情页特定样式 */
+        .blog-detail-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .blog-detail-header {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .blog-detail-title {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .blog-detail-meta {
+            display: flex;
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+        
+        .blog-detail-date {
+            margin-right: 20px;
+        }
+        
+        .blog-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .blog-tag {
+            background-color: #e1f0fa;
+            color: #3498db;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .blog-detail-content {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .blog-detail-content h1, .blog-detail-content h2, .blog-detail-content h3 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .blog-detail-content h1 {
+            font-size: 28px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .blog-detail-content h2 {
+            font-size: 24px;
+        }
+        
+        .blog-detail-content h3 {
+            font-size: 20px;
+        }
+        
+        .blog-detail-content p {
+            margin-bottom: 15px;
+        }
+        
+        .blog-detail-content code {
+            background-color: #f8f8f8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .blog-detail-content pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+        
+        .blog-detail-content blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .blog-detail-content ul, .blog-detail-content ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        
+        .blog-detail-content li {
+            margin-bottom: 5px;
+        }
+        
+        .blog-detail-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        .blog-detail-content th, .blog-detail-content td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .blog-detail-content th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .back-to-home {
+            display: inline-block;
+            margin-top: 40px;
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .back-to-home:hover {
+            color: #2980b9;
+        }
+        
+        .back-to-home i {
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-detail-container {
+                padding: 25px;
+                margin: 20px auto;
+            }
+            
+            .blog-detail-title {
+                font-size: 26px;
+            }
+            
+            .blog-detail-content {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">我的博客</div>
+                <ul class="nav-links">
+                    <li><a href="/myblog/index.html">首页</a></li>
+                    <li><a href="/myblog/publish.html">发布博客</a></li>
+                    <li><a href="/myblog/categories.html">分类</a></li>
+                    <li><a href="#">关于</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 博客详情内容 -->
+    <div class="container">
+        <div class="blog-detail-container">
+            <div class="blog-detail-header">
+                <h1 class="blog-detail-title" id="blogTitle">博客标题</h1>
+                <div class="blog-detail-meta">
+                    <span class="blog-detail-date" id="blogDate">发布日期</span>
+                </div>
+                <div class="blog-tags" id="blogTags">
+                    <!-- 标签将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="blog-detail-content" id="blogContent">
+                <!-- 博客内容将通过JavaScript动态生成 -->
+            </div>
+            
+            <a href="/myblog/index.html" class="back-to-home">
+                <i>←</i> 返回首页
+            </a>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">我的博客</h3>
+                    <p>记录生活，分享技术，感悟人生。</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="/myblog/index.html">首页</a></li>
+                        <li><a href="/myblog/publish.html">发布博客</a></li>
+                        <li><a href="/myblog/categories.html">分类</a></li>
+                        <li><a href="/myblog/#">关于我</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我</h3>
+                    <ul class="footer-links">
+                        <li>邮箱: example@blog.com</li>
+                        <li>GitHub: github.com/username</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 我的个人博客. 保留所有权利.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // 博客详情页特定功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 从URL参数获取博客ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const blogId = parseInt(urlParams.get('id'));
+            
+            if (blogId) {
+                // 根据ID获取博客数据
+                const blogPosts = getBlogPosts();
+                const blog = blogPosts.find(post => post.id === blogId);
+                
+                if (blog) {
+                    // 显示博客详情
+                    document.getElementById('blogTitle').textContent = blog.title;
+                    document.getElementById('blogDate').textContent = blog.date;
+                    
+                    // 渲染标签
+                    const blogTags = document.getElementById('blogTags');
+                    if (blog.tags && blog.tags.length > 0) {
+                        blog.tags.forEach(tag => {
+                            const tagElement = document.createElement('div');
+                            tagElement.className = 'blog-tag';
+                            tagElement.textContent = tag;
+                            blogTags.appendChild(tagElement);
+                        });
+                    }
+                    
+                    // 使用Markdown渲染内容
+                    if (typeof marked !== 'undefined') {
+                        document.getElementById('blogContent').innerHTML = marked.parse(blog.content);
+                    } else {
+                        document.getElementById('blogContent').innerHTML = '<p>Markdown渲染功能暂时不可用，显示原始内容：</p><pre>' + blog.content + '</pre>';
+                    }
+                    
+                    // 更新页面标题
+                    document.title = `${blog.title} - 我的个人博客`;
+                } else {
+                    // 未找到博客
+                    document.getElementById('blogTitle').textContent = '博客未找到';
+                    document.getElementById('blogContent').innerHTML = '<p>抱歉，您要查看的博客不存在或已被删除。</p>';
+                }
+            } else {
+                // 没有提供ID
+                document.getElementById('blogTitle').textContent = '参数错误';
+                document.getElementById('blogContent').innerHTML = '<p>抱歉，无法确定要查看的博客。</p>';
+            }
+        });
+    </script>
+</body>
+</html>

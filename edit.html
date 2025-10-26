@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑博客 - 我的个人博客</title>
+    <link rel="stylesheet" href="/myblog/styles.css">
+    <style>
+        .publish-tips {
+            background-color: #e8f4fd;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .publish-tips h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .publish-tips ul {
+            margin-bottom: 0;
+        }
+        
+        .editor-container {
+            margin-bottom: 20px;
+        }
+        
+        .tags-input {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tags-input label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 0;
+        }
+        
+        .tag {
+            background-color: #e1f0fa;
+            color: #3498db;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .tag .remove-tag {
+            margin-left: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .tag-input {
+            flex: 1;
+            min-width: 150px;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .add-tag-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .preview-container {
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            background-color: #fff;
+        }
+        
+        .preview-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .markdown-preview {
+            line-height: 1.6;
+        }
+        
+        .markdown-preview h1, .markdown-preview h2, .markdown-preview h3 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .markdown-preview h1 {
+            font-size: 28px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .markdown-preview h2 {
+            font-size: 24px;
+        }
+        
+        .markdown-preview h3 {
+            font-size: 20px;
+        }
+        
+        .markdown-preview p {
+            margin-bottom: 15px;
+        }
+        
+        .markdown-preview code {
+            background-color: #f8f8f8;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .markdown-preview pre {
+            background-color: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin-bottom: 15px;
+        }
+        
+        .markdown-preview blockquote {
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-left: 0;
+            color: #555;
+            font-style: italic;
+        }
+        
+        .markdown-preview ul, .markdown-preview ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+        
+        .markdown-preview li {
+            margin-bottom: 5px;
+        }
+        
+        .markdown-preview table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        .markdown-preview th, .markdown-preview td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .markdown-preview th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        .tab-container {
+            margin-bottom: 20px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #555;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .tab-button.active {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        #tagsContainer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">我的博客</div>
+                <ul class="nav-links">
+                    <li><a href="/myblog/index.html">首页</a></li>
+                    <li><a href="/myblog/publish.html">发布博客</a></li>
+                    <li><a href="/myblog/manage.html">博文管理</a></li>
+                    <li><a href="/myblog/categories.html">分类</a></li>
+                    <li><a href="/myblog/#">关于</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <div class="publish-page">
+            <div class="publish-header">
+                <h1>编辑博客</h1>
+                <p>修改您的博客内容</p>
+            </div>
+            
+            <div class="publish-tips">
+                <h3>使用说明</h3>
+                <ul>
+                    <li>支持<strong>Markdown语法</strong>，您可以使用#标题、**粗体**、*斜体*、[链接](url)等格式</li>
+                    <li>在博客内容中使用<strong>#分类名#</strong>格式添加标签，系统会自动提取并分类</li>
+                    <li>您也可以在下方的标签输入框中手动添加标签</li>
+                </ul>
+            </div>
+            
+            <div class="publish-form-container">
+                <form id="blogForm">
+                    <div class="form-group">
+                        <label for="blogTitle">标题</label>
+                        <input type="text" id="blogTitle" class="form-control" placeholder="请输入博客标题" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="blogContent">内容 (支持Markdown)</label>
+                        <div class="tab-container">
+                            <div class="tab-buttons">
+                                <button type="button" class="tab-button active" data-tab="editor">编辑</button>
+                                <button type="button" class="tab-button" data-tab="preview">预览</button>
+                            </div>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="editor-tab">
+                                    <textarea id="blogContent" class="form-control" placeholder="请输入博客内容 (支持Markdown语法)" rows="15" required></textarea>
+                                </div>
+                                <div class="tab-pane" id="preview-tab">
+                                    <div class="preview-container">
+                                        <div class="preview-title">预览</div>
+                                        <div class="markdown-preview" id="markdownPreview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>标签</label>
+                        <div class="tags-input">
+                            <div id="tagsContainer"></div>
+                            <input type="text" id="tagInput" class="tag-input" placeholder="输入标签后按回车或点击添加">
+                            <button type="button" id="addTagBtn" class="add-tag-btn">添加</button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">更新博客</button>
+                        <a href="/myblog/manage.html" class="cancel-btn">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">我的博客</h3>
+                    <p>记录生活，分享技术，感悟人生。</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="/myblog/index.html">首页</a></li>
+                        <li><a href="/myblog/publish.html">发布博客</a></li>
+                        <li><a href="/myblog/manage.html">博文管理</a></li>
+                        <li><a href="/myblog/categories.html">分类</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我</h3>
+                    <ul class="footer-links">
+                        <li>邮箱: example@blog.com</li>
+                        <li>GitHub: github.com/username</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 我的个人博客. 保留所有权利.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const blogTitle = document.getElementById('blogTitle');
+            const blogContent = document.getElementById('blogContent');
+            const markdownPreview = document.getElementById('markdownPreview');
+            const tagInput = document.getElementById('tagInput');
+            const addTagBtn = document.getElementById('addTagBtn');
+            const tagsContainer = document.getElementById('tagsContainer');
+            const tabButtons = document.querySelectorAll('.tab-button');
+            
+            let tags = [];
+            let currentBlogId = null;
+            
+            // 从URL参数获取博客ID
+            const urlParams = new URLSearchParams(window.location.search);
+            const blogId = parseInt(urlParams.get('id'));
+            
+            if (blogId) {
+                currentBlogId = blogId;
+                loadBlogData(blogId);
+            } else {
+                alert('未指定要编辑的博客');
+                window.location.href = '/myblog/manage.html';
+            }
+            
+            // 加载博客数据
+            function loadBlogData(blogId) {
+                const blogPosts = getBlogPosts();
+                const blog = blogPosts.find(post => post.id === blogId);
+                
+                if (blog) {
+                    blogTitle.value = blog.title;
+                    blogContent.value = blog.content;
+                    tags = blog.tags || [];
+                    renderTags();
+                    updatePreview();
+                } else {
+                    alert('博客不存在');
+                    window.location.href = '/myblog/manage.html';
+                }
+            }
+            
+            // 标签功能
+            function addTag(tagText) {
+                const tag = tagText.trim();
+                if (tag && !tags.includes(tag)) {
+                    tags.push(tag);
+                    renderTags();
+                    tagInput.value = '';
+                }
+            }
+            
+            function removeTag(tag) {
+                tags = tags.filter(t => t !== tag);
+                renderTags();
+            }
+            
+            function renderTags() {
+                tagsContainer.innerHTML = '';
+                tags.forEach(tag => {
+                    const tagElement = document.createElement('div');
+                    tagElement.className = 'tag';
+                    tagElement.innerHTML = `
+                        ${tag}
+                        <span class="remove-tag" data-tag="${tag}">×</span>
+                    `;
+                    tagsContainer.appendChild(tagElement);
+                });
+                
+                // 添加删除标签事件
+                document.querySelectorAll('.remove-tag').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        removeTag(this.getAttribute('data-tag'));
+                    });
+                });
+            }
+            
+            // 添加标签事件
+            addTagBtn.addEventListener('click', function() {
+                addTag(tagInput.value);
+            });
+            
+            tagInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addTag(tagInput.value);
+                }
+            });
+            
+            // Markdown预览功能
+            function updatePreview() {
+                const content = blogContent.value;
+                if (typeof marked !== 'undefined') {
+                    markdownPreview.innerHTML = marked.parse(content);
+                } else {
+                    markdownPreview.innerHTML = '<p>Markdown预览功能暂时不可用</p>';
+                }
+            }
+            
+            blogContent.addEventListener('input', updatePreview);
+            
+            // 标签切换功能
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 更新活动标签按钮
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 更新活动内容区域
+                    document.querySelectorAll('.tab-pane').forEach(pane => {
+                        pane.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    // 如果是预览标签，更新预览
+                    if (tabId === 'preview') {
+                        updatePreview();
+                    }
+                });
+            });
+            
+            // 修改表单提交处理
+            const blogForm = document.getElementById('blogForm');
+            blogForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = blogTitle.value;
+                const content = blogContent.value;
+                
+                if (title && content) {
+                    // 合并从内容提取的标签和手动输入的标签
+                    const contentTags = extractTags(content);
+                    const allTags = [...new Set([...contentTags, ...tags])];
+                    
+                    const blogPosts = getBlogPosts();
+                    const blogIndex = blogPosts.findIndex(blog => blog.id === currentBlogId);
+                    
+                    if (blogIndex !== -1) {
+                        const originalTitle = blogPosts[blogIndex].title;
+                        
+                        // 更新博客数据
+                        blogPosts[blogIndex] = {
+                            ...blogPosts[blogIndex],
+                            title: title,
+                            content: content,
+                            tags: allTags
+                        };
+                        
+                        saveBlogPosts(blogPosts);
+                        
+                        // 更新分类
+                        updateCategories(currentBlogId, allTags);
+                        
+                        // 记录操作日志
+                        addOperationLog('edit', title, originalTitle);
+                        
+                        alert('博客更新成功！即将跳转到管理页面...');
+                        
+                        // 延迟跳转，让用户看到成功提示
+                        setTimeout(() => {
+                            window.location.href = '/myblog/manage.html';
+                        }, 1500);
+                    } else {
+                        alert('博客不存在');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

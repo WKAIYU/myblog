@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人博客</title>
+    <link rel="stylesheet" href="/myblog/styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">我的博客</div>
+                <ul class="nav-links">
+                    <li><a href="/myblog/index.html" class="active">首页</a></li>
+                    <li><a href="/myblog/publish.html">发布博客</a></li>
+                    <!-- 修改分类链接 -->
+                    <li><a href="/myblog/categories.html">分类</a></li>
+                    <li><a href="/myblog/#">关于</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <div class="main-content">
+            <!-- 博文列表 -->
+            <div class="blog-list" id="blogList">
+                <!-- 博文卡片将通过JavaScript动态生成 -->
+            </div>
+
+            <!-- 侧边栏 -->
+            <div class="sidebar">
+                <div class="about-me">
+                    <h3 class="sidebar-title">关于我</h3>
+                    <div class="profile-img"></div>
+                    <p>热爱技术的开发者，喜欢分享编程经验和生活感悟。</p>
+                </div>
+                
+                <div class="categories">
+                    <h3 class="sidebar-title">分类</h3>
+                    <ul>
+                        <!-- 修改分类链接 -->
+                        <li><a href="/myblog/categories.html">技术笔记</a></li>
+                        <li><a href="/myblog/categories.html">生活随笔</a></li>
+                        <li><a href="/myblog/categories.html">读书心得</a></li>
+                        <li><a href="/myblog/categories.html">旅行见闻</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">我的博客</h3>
+                    <p>记录生活，分享技术，感悟人生。</p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="/myblog/index.html">首页</a></li>
+                        <li><a href="/myblog/publish.html">发布博客</a></li>
+                        <!-- 修改分类链接 -->
+                        <li><a href="/myblog/categories.html">分类</a></li>
+                        <li><a href="/myblog/#">关于我</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">联系我</h3>
+                    <ul class="footer-links">
+                        <li>邮箱: example@blog.com</li>
+                        <li>GitHub: github.com/username</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 我的个人博客. 保留所有权利.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
